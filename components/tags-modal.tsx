@@ -136,7 +136,7 @@ export function TagsModal({
               <Table className="w-full">
                 <TableHeader className="sticky top-0 z-20 bg-card">
                   <TableRow>
-                    <TableHead className="w-[50%]">
+                    <TableHead className="w-[40%]">
                       ID da Tag (RFID)
                     </TableHead>
 
@@ -162,7 +162,11 @@ export function TagsModal({
                       </button>
                     </TableHead>
 
-                    <TableHead className="w-[20%]">
+                    <TableHead className="w-[15%]">
+                      Leituras
+                    </TableHead>
+
+                    <TableHead className="w-[15%]">
                       Direção / Status
                     </TableHead>
                   </TableRow>
@@ -172,48 +176,64 @@ export function TagsModal({
                   {pageItems.length === 0 ? (
                     <TableRow>
                       <TableCell
-                        colSpan={4}
+                        colSpan={5}
                         className="py-10 text-center text-muted-foreground"
                       >
                         Nenhuma tag encontrada.
                       </TableCell>
                     </TableRow>
                   ) : (
-                    pageItems.map((r) => (
-                      <TableRow
-                        key={`${r.epc}-${r.timestamp}`}
-                      >
-                        <TableCell className="font-mono text-sm font-medium">
-                          {r.epc}
-                        </TableCell>
+                    pageItems.map((r) => {
+                      const count = r.readCount ?? 1
 
-                        <TableCell>
-                          {r.lastAntenna}
-                        </TableCell>
+                      return (
+                        <TableRow
+                          key={`${r.epc}-${r.timestamp}`}
+                        >
+                          <TableCell className="font-mono text-sm font-medium">
+                            {r.epc}
+                          </TableCell>
 
-                        <TableCell className="font-mono">
-                          {r.time}
-                        </TableCell>
+                          <TableCell>
+                            {r.lastAntenna}
+                          </TableCell>
 
-                        <TableCell>
-                          <span
-                            className={cn(
-                              "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap",
-                              STATUS_BADGE[r.status]
+                          <TableCell className="font-mono">
+                            {r.time}
+                          </TableCell>
+
+                          <TableCell>
+                            {count > 1 ? (
+                              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+                                {count}×
+                              </span>
+                            ) : (
+                              <span className="text-xs text-muted-foreground">
+                                —
+                              </span>
                             )}
-                          >
+                          </TableCell>
+
+                          <TableCell>
                             <span
                               className={cn(
-                                "h-2 w-2 rounded-full",
-                                STATUS_DOT[r.status]
+                                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap",
+                                STATUS_BADGE[r.status]
                               )}
-                            />
+                            >
+                              <span
+                                className={cn(
+                                  "h-2 w-2 rounded-full",
+                                  STATUS_DOT[r.status]
+                                )}
+                              />
 
-                            {STATUS_LABEL[r.status]}
-                          </span>
-                        </TableCell>
-                      </TableRow>
-                    ))
+                              {STATUS_LABEL[r.status]}
+                            </span>
+                          </TableCell>
+                        </TableRow>
+                      )
+                    })
                   )}
                 </TableBody>
               </Table>

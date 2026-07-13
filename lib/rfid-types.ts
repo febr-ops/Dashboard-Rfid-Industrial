@@ -18,6 +18,8 @@ export interface RfidRecord {
   timestamp: number
   /** Status atual do fluxo */
   status: TagStatus
+  /** Quantas vezes essa tag foi lida na sessão */
+  readCount: number
 }
 
 export interface AntennaReading {

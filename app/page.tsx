@@ -5,10 +5,12 @@ import { DashboardHeader } from "@/components/dashboard-header"
 import { StatCards } from "@/components/stat-cards"
 import { RealtimeFlow } from "@/components/realtime-flow"
 import { TagsModal } from "@/components/tags-modal"
+import { SystemStatusModal } from "@/components/system-status-modal"
 import { useRfidStream } from "@/hooks/use-rfid-stream"
 
 export default function Page() {
   const [modalOpen, setModalOpen] = useState(false)
+  const [statusModalOpen, setStatusModalOpen] = useState(false)
   const stream = useRfidStream()
 
   return (
@@ -20,6 +22,7 @@ export default function Page() {
           total={stream.total}
           status={stream.status}
           onOpenDetails={() => setModalOpen(true)}
+          onOpenStatus={() => setStatusModalOpen(true)}
         />
 
         <RealtimeFlow
@@ -28,7 +31,7 @@ export default function Page() {
           readingA={stream.readingA}
           readingB={stream.readingB}
           flowPhase={stream.flowPhase}
-          paused={modalOpen}
+          paused={modalOpen || statusModalOpen}
         />
       </div>
 
@@ -36,6 +39,19 @@ export default function Page() {
         open={modalOpen}
         onOpenChange={setModalOpen}
         records={stream.records}
+      />
+
+      <SystemStatusModal
+        open={statusModalOpen}
+        onOpenChange={setStatusModalOpen}
+        status={stream.status}
+        wsConnected={stream.wsConnected}
+        readerStats={stream.readerStats}
+        onConnectWs={stream.connectWs}
+        onDisconnectWs={stream.disconnectWs}
+        onStartInventory={stream.startInventory}
+        onStopInventory={stream.stopInventory}
+        onClearStats={stream.clearStats}
       />
     </main>
   )
